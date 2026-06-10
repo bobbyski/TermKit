@@ -186,7 +186,7 @@ public struct KeyEvent {
     }
     
     /// Initializes the KeyEvent structure
-    init (key: Key, isAlt: Bool = false, isControl: Bool = false)
+    public init (key: Key, isAlt: Bool = false, isControl: Bool = false)
     {
         self.key = key
         self._isAlt = isAlt
@@ -314,7 +314,7 @@ public struct MouseEvent: CustomDebugStringConvertible {
     /// If set, the current view at the location of the mouse event
     public var view: View?
 
-    init (x: Int, y: Int, flags: MouseFlags, view: View? = nil)
+    public init (x: Int, y: Int, flags: MouseFlags, view: View? = nil)
     {
         self.pos = Point (x: x, y: y)
         self.absPos = self.pos
@@ -322,7 +322,7 @@ public struct MouseEvent: CustomDebugStringConvertible {
         self.view = view
     }
 
-    init (pos: Point, absPos: Point, flags: MouseFlags, view: View? = nil)
+    public init (pos: Point, absPos: Point, flags: MouseFlags, view: View? = nil)
     {
         self.pos = pos
         self.absPos = absPos
@@ -330,7 +330,7 @@ public struct MouseEvent: CustomDebugStringConvertible {
         self.view = view
     }
     
-    init (x: Int, y:Int, absX: Int, absY: Int, flags: MouseFlags, view: View? = nil)
+    public init (x: Int, y:Int, absX: Int, absY: Int, flags: MouseFlags, view: View? = nil)
     {
         self.pos = Point (x: x, y: y)
         self.absPos = Point(x: absX, y: absY)

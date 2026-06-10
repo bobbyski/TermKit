@@ -5,3 +5,4 @@ Index
 *~
 /.build
 /Package.resolved
+.swiftpm/xcode/xcuserdata

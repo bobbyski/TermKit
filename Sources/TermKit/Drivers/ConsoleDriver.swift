@@ -136,6 +136,15 @@ public struct Attribute: Equatable {
     public func change (flags: CellFlags) -> Attribute {
         Application.driver.change (self, flags: flags)
     }
+
+    /// The semantic foreground color stored in this attribute, when available.
+    public var foregroundColor: Color? { fore }
+
+    /// The semantic background color stored in this attribute, when available.
+    public var backgroundColor: Color? { back }
+
+    /// The terminal style flags stored in this attribute.
+    public var cellFlags: CellFlags { flags }
 }
 
 public extension Int32 {

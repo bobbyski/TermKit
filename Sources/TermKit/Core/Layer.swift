@@ -30,6 +30,17 @@ struct Cell {
 /// You typically don't create layers directly. Instead, views manage their own
 /// layers internally. Use ``Painter`` to draw content into a view's layer.
 public class Layer {
+    /// A public, read-only representation of a rendered layer cell.
+    public struct CellSnapshot: Equatable {
+        public var character: Character
+        public var attribute: Attribute
+
+        public init(character: Character, attribute: Attribute) {
+            self.character = character
+            self.attribute = attribute
+        }
+    }
+
     /// An empty layer with zero dimensions.
     static var empty: Layer = Layer (size: Size (width: 0, height: 0))
     /// The default empty cell used to initialize new layers.
@@ -70,5 +81,14 @@ public class Layer {
         for x in 0..<dirtyRows.count {
             dirtyRows [x] = false
         }
+    }
+
+    /// Returns a rendered cell at the supplied coordinates, or nil when out of bounds.
+    public func cellSnapshot(col: Int, row: Int) -> CellSnapshot? {
+        guard col >= 0, row >= 0, col < size.width, row < size.height else {
+            return nil
+        }
+        let cell = store[col + row * size.width]
+        return CellSnapshot(character: cell.ch, attribute: cell.attr)
     }
 }
